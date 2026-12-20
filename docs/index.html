@@ -87,28 +87,20 @@
       font-size: 18px; color: var(--text-secondary); line-height: 1.7;
       margin-bottom: 36px; max-width: 480px;
     }
-    .hero-form { display: flex; gap: 10px; flex-wrap: wrap; }
-    .hero-form input {
-      flex: 1; min-width: 220px;
-      padding: 14px 16px; border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 15px; font-family: inherit;
-      background: var(--surface); color: var(--text-primary);
-      outline: none; transition: border-color 0.15s;
-    }
-    .hero-form input:focus { border-color: var(--accent); }
-    .hero-form input::placeholder { color: var(--text-muted); }
     .btn-primary {
+      display: inline-flex; align-items: center;
       background: var(--accent); color: #fff;
       padding: 14px 24px; border-radius: 12px;
       font-size: 15px; font-weight: 700; font-family: inherit;
-      border: none; cursor: pointer;
+      border: none; cursor: pointer; text-decoration: none;
       transition: background 0.15s, transform 0.1s;
       white-space: nowrap;
     }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-primary:active { transform: scale(0.98); }
     .hero-disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 12px; }
+    .hero-download { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-qr { border-radius: 8px; border: 1px solid var(--border); }
 
     .hero-visual {
       display: flex; justify-content: center; align-items: center;
@@ -248,18 +240,6 @@
     }
     .cta-section h2 { margin-bottom: 16px; }
     .cta-section p { font-size: 17px; color: var(--text-secondary); margin-bottom: 36px; }
-    .cta-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .cta-form input {
-      flex: 1; min-width: 220px; max-width: 320px;
-      padding: 14px 16px; border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 15px; font-family: inherit;
-      background: var(--surface); color: var(--text-primary);
-      outline: none; transition: border-color 0.15s;
-    }
-    .cta-form input:focus { border-color: var(--accent); }
-    .cta-form input::placeholder { color: var(--text-muted); }
-
     /* ── Footer ── */
     footer {
       border-top: 1px solid var(--border);
@@ -298,24 +278,26 @@
   <nav>
     <div class="nav-inner">
       <a class="nav-logo" href="#"><span>Cura</span>Path</a>
-      <a class="nav-cta" href="#early-access">Request Access</a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6773452586">Download</a>
     </div>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
     <div>
-      <div class="hero-badge">Now in Beta Testing</div>
+      <div class="hero-badge">Live on the App Store</div>
       <h1>Your recovery,<br /><span>made simple.</span></h1>
       <p class="hero-sub">
         CuraPath uses AI to transform complex hospital discharge paperwork into clear daily tasks,
         medication reminders, and symptom check-ins — so patients can focus on healing.
       </p>
-      <form class="hero-form" id="hero-form">
-        <input type="email" placeholder="Enter your email" required id="hero-email" />
-        <button type="submit" class="btn-primary">Request Early Access</button>
-      </form>
-      <p class="hero-disclaimer">No spam. We'll reach out when your access is ready.</p>
+      <div class="hero-download">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6773452586">
+          <ion-icon name="logo-apple" style="font-size: 18px; vertical-align: -3px; margin-right: 6px;"></ion-icon>
+          Download on the App Store
+        </a>
+        <img class="hero-qr" src="assets/appstore-qr.png" alt="QR code to download CuraPath on the App Store" width="88" height="88" />
+      </div>
     </div>
     <div class="hero-visual">
       <div class="phone-mockup">
@@ -474,14 +456,17 @@
   </div>
 
   <!-- CTA -->
-  <section class="cta-section" id="early-access">
-    <p class="section-label">Early Access</p>
-    <h2>Be among the first<br />to try CuraPath.</h2>
-    <p>We're onboarding early users now. Sign up and we'll reach out when your access is ready.</p>
-    <form class="cta-form" id="cta-form">
-      <input type="email" placeholder="Enter your email" required id="cta-email" />
-      <button type="submit" class="btn-primary">Request Access</button>
-    </form>
+  <section class="cta-section" id="download">
+    <p class="section-label">Get Started</p>
+    <h2>Start your recovery<br />with CuraPath today.</h2>
+    <p>Available now, free to download.</p>
+    <div class="hero-download" style="justify-content: center;">
+      <a class="btn-primary" href="https://apps.apple.com/app/id6773452586">
+        <ion-icon name="logo-apple" style="font-size: 18px; vertical-align: -3px; margin-right: 6px;"></ion-icon>
+        Download on the App Store
+      </a>
+      <img class="hero-qr" src="assets/appstore-qr.png" alt="QR code to download CuraPath on the App Store" width="88" height="88" />
+    </div>
   </section>
 
   <!-- Footer -->
@@ -492,30 +477,9 @@
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="support.html">Support</a>
       </div>
-      <div class="footer-copy">© 2026 CuraPath. All rights reserved.</div>
+      <div class="footer-copy">© 2026 Krishna Pothuganti. All rights reserved.</div>
     </div>
   </footer>
-
-  <script>
-    function submitEmail(email) {
-      const url = 'https://docs.google.com/forms/d/e/1FAIpQLSfyFQ8DpY2KToJp1F0VdGxc9Qgm-SYYnp0AiMHfEzqol9xMLg/formResponse?entry.182712028=' + encodeURIComponent(email);
-      fetch(url, { method: 'POST', mode: 'no-cors' });
-    }
-
-    document.getElementById('hero-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const email = document.getElementById('hero-email').value;
-      submitEmail(email);
-      this.innerHTML = '<p style="color: #4f7eff; font-weight: 600; font-size: 15px;">✓ You\'re on the list! We\'ll be in touch.</p>';
-    });
-
-    document.getElementById('cta-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const email = document.getElementById('cta-email').value;
-      submitEmail(email);
-      this.innerHTML = '<p style="color: #4f7eff; font-weight: 600; font-size: 15px;">✓ You\'re on the list! We\'ll be in touch.</p>';
-    });
-  </script>
 
 </body>
 </html>
